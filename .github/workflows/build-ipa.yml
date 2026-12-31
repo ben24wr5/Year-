@@ -3,13 +3,23 @@ on:
   push:
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ipa:
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Pick the newest Xcode (iPhone Duo needs the iOS 27.1 SDK or later)
+        run: |
+          app=$(for x in /Applications/Xcode*.app; do
+            echo "$(defaults read "$x/Contents/Info" CFBundleShortVersionString) $x"
+          done | grep -vi beta | sort -V | tail -1 | cut -d' ' -f2-)
+          sudo xcode-select -s "$app"
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK $sdk"
+          [ "$(printf '%s\n' 27.1 "$sdk" | sort -V | head -1)" = 27.1 ]
       - run: brew install xcodegen
       - run: xcodegen generate
       - name: Build without signing
@@ -27,3 +37,12 @@ jobs:
           name: NewYear-unsigned-ipa
           path: NewYear-unsigned.ipa
           if-no-files-found: error
+      - name: Publish to Releases
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 --target "$GITHUB_SHA" \
+            --title "New Year countdown 1.0" \
+            --notes "For iPhone Duo and other iPhones on iOS 16 or later. This IPA is unsigned: sign it with your own Apple ID before installing."
+          gh release upload v1.0 NewYear-unsigned.ipa --clobber
