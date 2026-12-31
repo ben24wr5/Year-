@@ -1,0 +1,29 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Build without signing
+        run: >
+          xcodebuild -project NewYear.xcodeproj -scheme NewYear
+          -configuration Release -sdk iphoneos -destination "generic/platform=iOS"
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/NewYear.app Payload/
+          zip -qry NewYear-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NewYear-unsigned-ipa
+          path: NewYear-unsigned.ipa
+          if-no-files-found: error
