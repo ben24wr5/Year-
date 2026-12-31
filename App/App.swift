@@ -8,14 +8,15 @@ struct NewYearApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
-                // Bar colour behind the status bar, dark linen colour below.
-                VStack(spacing: 0) {
-                    Color(red: 0.72, green: 0.78, blue: 0.86)
-                    Color(red: 0.15, green: 0.16, blue: 0.18)
-                }
-                .ignoresSafeArea()
+                Color(red: 0.15, green: 0.16, blue: 0.18)
+                    .ignoresSafeArea()
+                // The page fills the whole screen and pads itself with
+                // env(safe-area-inset-*), so it stays clear of the status area.
                 CountdownView()
+                    .ignoresSafeArea()
             }
+            // White status icons, readable on the dark linen.
+            .preferredColorScheme(.dark)
         }
         .onChange(of: phase) { newPhase in
             // Keep the screen on while the countdown is showing.

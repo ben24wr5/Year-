@@ -2,9 +2,10 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>New Year countdown</title>
 <meta name="claude:search" content="A New Year's Eve countdown clock with flip digits, styled like a glossy iOS 6 app with dark linen, shiny bars and chunky switches. Counts to local midnight, shows world cities and sets off fireworks. Compact on a small screen, large on an unfolded one.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="New Year">
 <style>
+:root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
 *{box-sizing:border-box;min-width:0}
 html{background:#2b2d33}
 body{margin:0;color-scheme:light;color:#fff;font:bold 17px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;-webkit-text-size-adjust:100%;
@@ -12,11 +13,11 @@ background:repeating-linear-gradient(0deg,#ffffff0b 0 1px,#0000 1px 3px),repeati
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{height:44px;flex:none;display:grid;place-items:center;background:linear-gradient(#b8c7dc,#8ea4c1 50%,#7a94b6 50%,#6d84a2);border-bottom:1px solid #2d3642;box-shadow:inset 0 1px #dde6f1,0 2px 5px #0009}
+header{height:calc(44px + var(--st));padding:var(--st) var(--sr) 0 var(--sl);flex:none;display:grid;place-items:center;background:linear-gradient(#b8c7dc,#8ea4c1 50%,#7a94b6 50%,#6d84a2);border-bottom:1px solid #2d3642;box-shadow:inset 0 1px #dde6f1,0 2px 5px #0009}
 h1{margin:0;font-size:20px;text-shadow:0 -1px #0008}
-main{flex:1;width:100%;max-width:1100px;margin:auto;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px}
-.clock{--d:min(13.2vw,21vh);display:flex;justify-content:center;gap:8px}
-.clock.d2{--d:min(9.6vw,18vh)}.clock.d3{--d:min(8.4vw,18vh)}.clock.nosec{--d:min(19vw,25vh)}
+main{--py:14px;--px:12px;container-type:inline-size;flex:1;width:100%;padding:var(--py) calc(var(--px) + var(--sr)) calc(var(--py) + var(--sb)) calc(var(--px) + var(--sl));display:flex;flex-direction:column;justify-content:space-evenly;gap:14px}
+.clock{--d:min(14cqw,21vh);display:flex;justify-content:center;gap:8px}
+.clock.d2{--d:min(10cqw,18vh)}.clock.d3{--d:min(8.8cqw,18vh)}.clock.nosec{--d:min(20cqw,25vh)}
 .unit{text-align:center;font-size:14px;color:#dfe3ea;text-shadow:0 -1px #000}
 .pair{display:flex;gap:2px;margin-bottom:8px}
 .dg{position:relative;width:var(--d);height:calc(var(--d)*1.5);font-size:calc(var(--d)*1.35);perspective:400px;border-radius:7px;box-shadow:0 3px 7px #000b,0 0 0 1px #000}
@@ -37,7 +38,7 @@ main{flex:1;width:100%;max-width:1100px;margin:auto;padding:14px 12px;display:fl
 <div class="clock" id="clock" role="timer" aria-label="Time left until New Year"></div>
 <div class="year"><span id="cap"></span><div class="bar"><b id="prog"></b></div></div>
 <style>
-.groups{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.groups{display:none;width:100%;max-width:1060px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .g{background:#f7f7f7;color:#000;border:1px solid #8d9096;border-radius:10px;box-shadow:0 1px #ffffff40,0 3px 8px #0007}
 .r{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:4px 12px}
 .r+.r{border-top:1px solid #c4c6ca}
@@ -57,10 +58,10 @@ main{flex:1;width:100%;max-width:1100px;margin:auto;padding:14px 12px;display:fl
 .slide input::-webkit-slider-thumb{-webkit-appearance:none;width:68px;height:46px;border-radius:9px;border:1px solid #777;box-shadow:inset 0 1px #fff,0 1px 3px #000;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 24'%3E%3Cpath d='M6 9h11V4l11 8-11 8v-5H6z' fill='%23777'/%3E%3C/svg%3E") center/36px no-repeat,linear-gradient(#fdfdfd,#d5d5d5 50%,#bcbcbc 50%,#c9c9c9)}
 .slide input::-moz-range-thumb{width:68px;height:46px;border-radius:9px;border:1px solid #777;background:linear-gradient(#fdfdfd,#bcbcbc)}
 @media(min-width:640px) and (min-height:480px){
- main{padding:18px 22px}.groups{display:grid}.clock{gap:14px}.unit{font-size:17px}.year{font-size:18px}
- .clock.nosec{--d:min(19vw,24vh)}
+ main{--py:18px;--px:22px}.groups{display:grid}.clock{gap:14px}.unit{font-size:17px}.year{font-size:18px}
+ .clock.nosec{--d:min(20cqw,24vh)}
 }
-@media(max-height:430px){main{padding:8px 12px;gap:6px}.slide{height:50px}.slide input::-webkit-slider-runnable-track,.slide input::-webkit-slider-thumb{height:42px}.year{font-size:14px}.bar{height:10px;margin-top:4px}}
+@media(max-height:430px){main{--py:8px;gap:6px}.slide{height:50px}.slide input::-webkit-slider-runnable-track,.slide input::-webkit-slider-thumb{height:42px}.year{font-size:14px}.bar{height:10px;margin-top:4px}}
 </style>
 <div class="groups">
 <div class="g" id="cities"></div>
